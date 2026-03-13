@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Language Translator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Sign Language Translator</h1>
+
+<p>
+This system detects hand gestures using a camera and converts them into text and speech.
+It helps bridge communication between hearing/speech impaired people and others.
+</p>
+
+<div class="camera">
+    <img src="{{ url_for('video') }}" width="700">
+</div>
+
+</body>
+</html>

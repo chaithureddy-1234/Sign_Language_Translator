@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Language Translator</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+margin:0;
+}
+
+header{
+background:#0077ff;
+color:white;
+padding:20px;
+}
+
+h1{
+margin:0;
+}
+
+.container{
+margin-top:30px;
+}
+
+.video-box{
+border:3px solid black;
+display:inline-block;
+background:white;
+padding:10px;
+}
+
+#videoFeed{
+width:640px;
+height:480px;
+}
+
+.controls{
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+margin:10px;
+border:none;
+background:#28a745;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e7e34;
+}
+
+.output{
+margin-top:30px;
+font-size:20px;
+}
+
+#gameArea{
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Sign Language Translator</h1>
+
+<p>
+This system uses a camera to detect hand gestures and convert
+sign language into text and speech. It helps bridge the
+communication gap for people with hearing or speech impairments.
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="video-box">
+
+<h3>Camera Feed</h3>
+
+<img id="videoFeed" src="http://127.0.0.1:5000/video_feed">
+
+</div>
+
+<div class="controls">
+
+<button onclick="startDetection()">Start Detection</button>
+
+<button onclick="stopDetection()">Stop Detection</button>
+
+</div>
+
+<div class="output">
+
+<h3>Detected Gesture</h3>
+
+<p id="gestureText">Waiting for gesture...</p>
+
+</div>
+
+<div id="gameArea"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+
+<script>
+
+let detecting = false;
+
+function startDetection(){
+
+detecting = true;
+
+document.getElementById("gestureText").innerHTML =
+"Detection Started. Show your hand gesture.";
+
+}
+
+function stopDetection(){
+
+detecting = false;
+
+document.getElementById("gestureText").innerHTML =
+"Detection Stopped.";
+
+}
+
+function updateGesture(text){
+
+document.getElementById("gestureText").innerHTML = text;
+
+}
+
+/* Phaser Animation */
+
+const config = {
+type: Phaser.AUTO,
+width: 400,
+height: 200,
+parent: "gameArea",
+scene: {
+preload: preload,
+create: create,
+update: update
+}
+};
+
+const game = new Phaser.Game(config);
+
+let logo;
+
+function preload(){
+this.load.image('logo',
+'https://labs.phaser.io/assets/sprites/phaser3-logo.png');
+}
+
+function create(){
+logo = this.add.image(200,100,'logo');
+}
+
+function update(){
+
+if(logo){
+logo.angle += 0.5;
+}
+
+}
+
+</script>
+
+</body>
+</html>
